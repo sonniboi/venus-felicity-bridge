@@ -76,7 +76,8 @@ class BridgeConfig(object):
             "product_name", fallback="Felicity Battery Bank (%dx%dS)" % (len(self.pack_numbers), self.cells_per_pack))
         self.bank_custom_name = bank.get("custom_name", fallback="Felicity Battery Bank")
         self.bank_serial = bank.get("serial", fallback="COMBINED_BANK")
-        self.bank_connection = bank.get("connection", fallback="Aggregated from 2x Felicity BMS")
+        self.bank_connection = bank.get(
+            "connection", fallback="Aggregated from %dx Felicity BMS" % len(self.pack_numbers))
         self.bank_firmware_version = bank.get("firmware_version", fallback="417")
         self.bank_poll_interval = bank.getint("poll_interval", fallback=5)
         self.pack_soc_ttl = bank.getint("pack_soc_ttl", fallback=900)

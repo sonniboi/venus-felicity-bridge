@@ -127,13 +127,13 @@ next to the scripts. Every key is optional; see
 | `packs.cells_per_pack` | `16` | cells per pack |
 | `packs.alarm_debounce_polls` | `20` | polls before a fault is raised |
 | `pack.N.serial` | `felicity-N` | serial shown in GUI/VRM - keep stable |
-| `pack.N.modbus_address` | `N` | bus address (informational, `/Mgmt/Connection`) |
+| `pack.N.modbus_address` | `N` | bus address (informational, `/Mgmt/Connection`); follows the parallel DIP switch, not the pack number |
 | `pack.N.device_instance` | `N` | D-Bus device instance |
 | `pack.N.product_name`, `custom_name` | `Felicity BMS Battery N`, `Felicity Battery N` | names |
 | `pack.N.serial_port`, `firmware_version` | `/dev/ttyFelicityBMS`, `417` | shown until the first poll |
 | `bank.device_instance` | `512` | device instance of the bank |
 | `bank.product_name` | `Felicity Battery Bank (3x16S)` | derived from pack count |
-| `bank.custom_name`, `serial`, `connection` | `Felicity Battery Bank`, `COMBINED_BANK`, `Aggregated from 2x Felicity BMS` | names |
+| `bank.custom_name`, `serial`, `connection` | `Felicity Battery Bank`, `COMBINED_BANK`, `Aggregated from <n>x Felicity BMS` (n = number of packs) | names |
 | `bank.poll_interval` | `5` | bank interval, s |
 | `bank.pack_soc_ttl` | `900` | carry-forward of a pack SOC, s |
 | `bank.register_timeout` | `90` | register without data after, s |
