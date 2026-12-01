@@ -177,3 +177,13 @@ def test_example_config_loads():
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.example.ini")
     cfg = felicity_config.load(path)
     assert cfg.pack_numbers and cfg.bank_device_instance
+
+
+def test_bank_connection_text_follows_pack_count():
+    import configparser
+    cp = configparser.ConfigParser()
+    cp.read_string("[packs]\nnumbers = 1 2 3\n")
+    assert felicity_config.BridgeConfig(cp).bank_connection == "Aggregated from 3x Felicity BMS"
+    cp = configparser.ConfigParser()
+    cp.read_string("[packs]\nnumbers = 1 2\n[bank]\nconnection = custom text\n")
+    assert felicity_config.BridgeConfig(cp).bank_connection == "custom text"
